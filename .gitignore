@@ -1,0 +1,16 @@
+# Archivos y carpetas de Metals/Scala-CLI
+.metals/
+.scala-build/
+.bsp/
+.project/
+.idea/
+.vscode/
+
+# Archivos de compilación
+target/
+out/
+
+# Archivos de sistema
+.DS_Store
+*.class
+*.log
