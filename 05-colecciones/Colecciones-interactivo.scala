@@ -30,3 +30,22 @@ import scala.io.StdIn.readLine
   println(s"Nombres ingresados: $nombres")
   println(s"Total de nombres: ${nombres.size}")
   println(s"Nombres en mayúsculas: ${nombres.map(_.toUpperCase)}")
+
+  println("\n=== Interactivo con Map (personas y edades) ===")
+  var personas = Map[String, Int]()
+  var continuarMap = true
+
+  while continuarMap do
+    val nombre = readLine("Nombre (ENTER para terminar): ")
+    if nombre.isEmpty then continuarMap = false
+    else
+      val edadStr = readLine(s"Edad de $nombre: ")
+      val edad = edadStr.toIntOption.getOrElse(0)
+      personas = personas + (nombre -> edad)
+
+  println(s"Personas registradas: $personas")
+  if personas.nonEmpty then
+    val promedio = personas.values.sum.toDouble / personas.size
+    println(f"Edad promedio: $promedio%.2f")
+    val mayores = personas.filter((_, e) => e >= 18).keys
+    println(s"Mayores de edad: $mayores")
